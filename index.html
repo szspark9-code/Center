@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Center</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: url('https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?fit=crop&w=1600&q=80') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 3rem;
+    background: linear-gradient(90deg, #00eaff, #0066ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(0, 234, 255, 0.7);
+    margin-top: 20px;
+  }
+
+  .button-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .space-button {
+    background: linear-gradient(145deg, #001f33, #004466);
+    color: #00eaff;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00eaff, inset 0 0 10px #00eaff;
+    transition: 0.3s;
+  }
+
+  .space-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00eaff, inset 0 0 15px #00eaff;
+    background: linear-gradient(145deg, #00334d, #005577);
+  }
+
+  .image-display {
+    max-width: 90%;
+    max-height: 70vh;
+    border: 3px solid #00eaff;
+    border-radius: 12px;
+    box-shadow: 0 0 25px #00eaff;
+    margin-top: 20px;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  .hidden {
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+
+<h1>Space Center</h1>
+
+<div class="button-container" id="buttonContainer"></div>
+
+<img id="displayImage" class="image-display" src="" alt="Space View">
+
+<script>
+  const images = [];
+  for (let i = 1; i <= 50; i++) {
+    images.push({
+      label: `View ${i}`,
+      url: `https://picsum.photos/seed/space${i}/1000/600`
+    });
+  }
+
+  const buttonContainer = document.getElementById('buttonContainer');
+  const displayImage = document.getElementById('displayImage');
+
+  images.forEach(imgData => {
+    const btn = document.createElement('button');
+    btn.className = 'space-button';
+    btn.textContent = imgData.label;
+    btn.onclick = () => changeImage(imgData.url);
+    buttonContainer.appendChild(btn);
+  });
+
+  function changeImage(url) {
+    displayImage.classList.add('hidden');
+    setTimeout(() => {
+      displayImage.src = url;
+      displayImage.classList.remove('hidden');
+    }, 300);
+  }
+
+  // Load first image by default
+  changeImage(images[0].url);
+</script>
+
+</body>
+</html>
